@@ -26,7 +26,7 @@ RUN make install GOOS=linux GOARCH=$TARGETARCH EFFECTIVE_VERSION=$EFFECTIVE_VERS
  && find /go/bin -type f -exec cp {} /out/ \;
 
 ############# gardener-extension-shoot-networking-problemdetector
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:aafe993665bf6200db38a02c11a9351e782a84b6a45e7f33b6695638c88e3931 AS gardener-extension-shoot-networking-problemdetector
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS gardener-extension-shoot-networking-problemdetector
 
 WORKDIR /
 COPY charts /charts
@@ -34,7 +34,7 @@ COPY --from=builder /out/gardener-extension-shoot-networking-problemdetector /ga
 ENTRYPOINT ["/gardener-extension-shoot-networking-problemdetector"]
 
 ############# gardener-extension-shoot-networking-problemdetector-admission
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:aafe993665bf6200db38a02c11a9351e782a84b6a45e7f33b6695638c88e3931 AS gardener-extension-shoot-networking-problemdetector-admission
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS gardener-extension-shoot-networking-problemdetector-admission
 
 WORKDIR /
 COPY --from=builder /out/gardener-extension-shoot-networking-problemdetector-admission /gardener-extension-shoot-networking-problemdetector-admission
